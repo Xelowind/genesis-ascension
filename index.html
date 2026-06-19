@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Genesis Ascension — Ver. Alpha 1.0</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" class="game" aria-label="Genesis Ascension contemplative evolution prototype">
+    <div id="bgA" class="bg-layer visible"></div>
+    <div id="bgB" class="bg-layer"></div>
+    <div class="background-harmony"></div>
+    <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+    <button id="coreButton" class="core-button" aria-label="Donner une impulsion au Néant">
+      <span class="core-aura"></span>
+      <span class="core-ring"></span>
+      <span class="core-inner"></span>
+    </button>
+
+    <header id="stageHeader" class="stage-header">
+      <div class="ornament"></div>
+      <h1 id="stageTitle"></h1>
+      <p id="stageSubtitle"></p>
+    </header>
+
+    <section id="presencePanel" class="presence-panel ui-block">
+      <span id="presenceLabel">Présence: muette</span>
+    </section>
+
+
+    <div id="gameTitleBanner" class="game-title-banner" aria-hidden="true">
+      <span class="game-title-main">Genesis Ascension</span>
+      <span class="game-title-version">Ver. Alpha 1.0</span>
+      <span class="game-title-accent"></span>
+    </div>
+
+    <section id="resourcePanel" class="resource-panel panel ui-block">
+      <div class="panel-kicker">Ressource</div>
+      <div class="panel-title">Énergie de vie</div>
+      <div id="energyValue" class="energy-value">0</div>
+      <div class="rate-line">
+        <span id="perSecond">+0 / s</span>
+        <span id="clickPower">clic: +0</span>
+      </div>
+      <div id="substrateText" class="small-note resource-subline" aria-hidden="true"></div>
+      <div id="evolutionGaugeLabel" class="evolution-gauge-label">Jauge d’évolution</div>
+      <div class="progress-track evolution-gauge-track"><div id="stageProgress" class="progress-fill"></div></div>
+      <div id="evolutionGaugeStatus" class="evolution-gauge-status">0 % — objectif: étape suivante</div>
+      <div id="coherenceText" class="small-note" aria-hidden="true"></div>
+    </section>
+
+    <section id="protoActions" class="proto-actions ui-block" aria-label="Fragments d'action">
+      <button class="proto-action" data-action="feed">
+        <span class="action-name">Nourrir l’impulsion</span>
+        <span id="feedDetail" class="action-detail">Génère l’énergie</span>
+      </button>
+      <button class="proto-action" data-action="stabilize">
+        <span class="action-name">Ancrer la vibration</span>
+        <span id="stabilizeDetail" class="action-detail">Renforce le passif</span>
+      </button>
+      <button class="proto-action" data-action="resonate">
+        <span class="action-name">Laisser résonner</span>
+        <span id="resonateDetail" class="action-detail">Charge les échos</span>
+      </button>
+    </section>
+
+    <section id="branchesPanel" class="branches-panel ui-block" aria-label="Voies fondamentales">
+      <button class="branch-card branch-intensity" data-upgrade="intensity">
+        <span class="branch-glyph">✦</span>
+        <span class="branch-name">Intensité</span>
+        <span id="intensityLevel" class="branch-level">Niveau 0</span>
+        <span id="intensityCost" class="branch-cost">Coût: —</span>
+        <span id="intensityEffect" class="branch-effect">Amplifie l’impulsion</span>
+      </button>
+      <button class="branch-card branch-stability" data-upgrade="stability">
+        <span class="branch-glyph">◇</span>
+        <span class="branch-name">Stabilité</span>
+        <span id="stabilityLevel" class="branch-level">Niveau 0</span>
+        <span id="stabilityCost" class="branch-cost">Coût: —</span>
+        <span id="stabilityEffect" class="branch-effect">Renforce le passif</span>
+      </button>
+      <button class="branch-card branch-resonance" data-upgrade="resonance">
+        <span class="branch-glyph">◎</span>
+        <span class="branch-name">Résonance</span>
+        <span id="resonanceLevel" class="branch-level">Niveau 0</span>
+        <span id="resonanceCost" class="branch-cost">Coût: —</span>
+        <span id="resonanceEffect" class="branch-effect">Amplifie les échos</span>
+      </button>
+    </section>
+
+    <section id="evolutionPanel" class="evolution-panel panel ui-block" aria-label="Nouveautés du Néant">
+      <div class="panel-kicker">Manifestation</div>
+      <div class="panel-title">Néant en éveil</div>
+
+      <div id="fragmentSection" class="evolution-section">
+        <div class="section-head">
+          <span>Cristallisation du Néant</span>
+          <strong id="fragmentCount">0 / 7</strong>
+        </div>
+        <div class="progress-track fragment-track"><div id="fragmentProgress" class="progress-fill"></div></div>
+        <div id="fragmentHelp" class="small-note">Cycle naturel: Impulsion → Résonance → Ancrage.</div>
+        <div id="constellationGrid" class="constellation-grid" aria-label="Constellation du Néant">
+          
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+          <button class="constellation-dot" type="button" aria-label="Fixer un fragment de Constellation"></button>
+        </div>
+      </div>
+
+      <div id="phenomenonSection" class="evolution-section phase1-hidden">
+        <div class="section-head">
+          <span>Manifestation fugitive</span>
+          <strong id="phenomenonTimer">Étape 6</strong>
+        </div>
+        <div id="phenomenonName" class="phenomenon-name">Silence intact</div>
+        <div id="phenomenonDetail" class="small-note">Les premiers phénomènes attendent que le Néant se soutienne de lui-même.</div>
+        <button id="phenomenonButton" class="panel-action compact"><span>Attirer un phénomène</span><small id="phenomenonButtonNote">Verrouillé</small></button>
+      </div>
+
+      <div id="preThresholdSection" class="evolution-section phase1-hidden">
+        <div class="section-head">
+          <span>Préfiguration du Seuil</span>
+          <strong id="preThresholdTotal">Étape 7</strong>
+        </div>
+        <div class="pre-row"><span>Puissance</span><div class="mini-track"><div id="prePowerFill"></div></div><span id="prePowerValue">0%</span></div>
+        <div class="pre-row"><span>Fréquence</span><div class="mini-track"><div id="preFrequencyFill"></div></div><span id="preFrequencyValue">0%</span></div>
+        <div class="pre-row"><span>Forme</span><div class="mini-track"><div id="preFormFill"></div></div><span id="preFormValue">0%</span></div>
+        <div id="preThresholdHelp" class="small-note">Bientôt, chaque geste préparera une part du passage.</div>
+      </div>
+    </section>
+
+    <section id="objectivePanel" class="objective-panel panel ui-block" aria-label="Objectifs de fin du Néant">
+      <div class="panel-kicker">Objectif</div>
+      <div id="objectiveTitle" class="panel-title">Former la Constellation</div>
+      <div id="objectiveHint" class="small-note objective-hint">Les objectifs apparaîtront à l’étape 7.</div>
+      <div class="objective-list">
+        <div class="objective-row"><span id="objEnergyLabel">Jauge d’évolution</span><strong id="objEnergyValue">0%</strong></div>
+        <div class="objective-row"><span>Intensité</span><strong id="objIntensityValue">0 / 4</strong></div>
+        <div class="objective-row"><span>Stabilité</span><strong id="objStabilityValue">0 / 4</strong></div>
+        <div class="objective-row"><span>Résonance</span><strong id="objResonanceValue">0 / 4</strong></div>
+        <div class="objective-row"><span id="objSpecialLabel">Constellation</span><strong id="objSpecialValue">0 / 7</strong></div>
+      </div>
+      <div id="objectiveReady" class="objective-ready">Objectifs incomplets</div>
+    </section>
+
+    <section id="progressPanel" class="progress-panel panel ui-block">
+      <div class="panel-kicker">Ère 1</div>
+      <div class="panel-title">Synthèse</div>
+      <div id="stageNodes" class="stage-nodes"></div>
+      <div id="progressStatus" class="small-note"></div>
+      <div id="gateText" class="gate-text"></div>
+    </section>
+
+    <section id="actionPanel" class="action-panel panel ui-block" aria-hidden="true"></section>
+
+    <section id="thresholdPanel" class="threshold-panel panel ui-block">
+      <div class="panel-kicker">Compression</div>
+      <div class="panel-title">Noyau central</div>
+      <div class="threshold-main"><span id="thresholdValue">0%</span></div>
+      <div class="progress-track"><div id="thresholdFill" class="progress-fill"></div></div>
+      <button class="panel-action primary condense-core-button" data-action="condenseCore">
+        <span>Condenser le point</span>
+        <small id="harmonicCost">Transforme l’énergie en compression.</small>
+      </button>
+      <div id="deepCost" class="small-note">Le noyau se densifie par paliers.</div>
+      <button id="assembleThreshold" class="panel-action primary threshold-next-button">
+        <span>Passer à l’ouverture</span>
+        <small id="assembleCost">Compression incomplète</small>
+      </button>
+      <div id="thresholdHelp" class="small-note"></div>
+    </section>
+
+    <section id="ringPanel" class="ring-panel panel ui-block">
+      <div class="panel-kicker">Étape 9</div>
+      <div class="panel-title">Ouverture de l’Espace</div>
+      <div id="openSpaceCeremony" class="small-note open-space-ceremony">Les trois voies se rejoignent dans une direction.</div>
+      <div class="ring-row"><span>Intensité</span><div class="mini-track"><div id="ringIntensityFill"></div></div><span id="ringIntensityValue">0%</span></div>
+      <div class="ring-row"><span>Stabilité</span><div class="mini-track"><div id="ringStabilityFill"></div></div><span id="ringStabilityValue">0%</span></div>
+      <div class="ring-row"><span>Résonance</span><div class="mini-track"><div id="ringResonanceFill"></div></div><span id="ringResonanceValue">0%</span></div>
+      <button id="openSpace" class="panel-action primary locked">
+        <span>Ouvrir l’Espace</span>
+        <small id="openSpaceNote">Objectifs incomplets.</small>
+      </button>
+    </section>
+
+    <nav id="bottomNav" class="bottom-nav ui-block" aria-label="Navigation principale">
+      <button>Nœud</button>
+      <button>Voies</button>
+      <button>Harmonie</button>
+      <button>Seuil</button>
+      <button>Archives</button>
+    </nav>
+
+    <aside id="whisper" class="whisper" role="status" aria-live="polite"></aside>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="controls">
+      <div id="musicPlayer" class="music-player ui-block" aria-label="Lecteur audio intro">
+        <div class="music-head">
+          <div class="music-title">
+            <span class="music-dot"></span>
+            <span class="music-label">Intro - Void before dawn</span>
+          </div>
+          <span id="musicTime" class="music-time">00:00 / 00:00</span>
+        </div>
+        <input id="musicSeek" class="music-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position de la musique" />
+        <div class="music-row">
+          <button id="musicPlayPause" class="mini-button">Stop</button>
+          <button id="musicLoopToggle" class="mini-button active">Boucle: on</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <label class="language-control">
+          <span id="languageLabel">Language</span>
+          <select id="languageSelect" aria-label="Language selection">
+            <option value="fr">French</option>
+            <option value="en" selected>English</option>
+          </select>
+        </label>
+        <button id="soundToggle">Son: on</button>
+        <label class="volume-control">
+          <span id="volumeLabel">Vol</span>
+          <input id="volumeSlider" type="range" min="0" max="150" value="100" step="1" />
+          <span id="volumeValue">100%</span>
+        </label>
+        <button id="resetButton">Réinitialiser</button>
+      </div>
+    </div>
+    <div id="spaceTransition" class="space-transition" aria-hidden="true">
+      <div class="space-depth" aria-hidden="true"></div>
+      <div class="space-end-visual" aria-hidden="true"></div>
+      <div class="space-stars" aria-hidden="true"></div>
+      <div class="space-line opening-line" aria-hidden="true"></div>
+      <div class="space-rift" aria-hidden="true">
+        <span class="rift-core"></span>
+        <span class="rift-glow"></span>
+      </div>
+      <div class="opening-text" aria-live="polite">
+        <p class="opening-line-1">Le point n’était pas une fin.</p>
+        <p class="opening-line-2">C’était une porte.</p>
+        <p class="opening-line-3">L’Ère de l’Espace attend.</p>
+      </div>
+      <div class="prototype-end-panel" role="dialog" aria-label="Ère du Néant complète">
+        <div class="panel-kicker">Genesis Ascension</div>
+        <div class="panel-title">Ère du Néant complète</div>
+        <p>Le vide est devenu contenant.</p>
+        <p class="prototype-next">Prochaine étape: l’Ère de l’Espace.</p>
+        <p class="prototype-thanks">Merci d'avoir essayé le prototype expérimental immersif visuel et sonore de Genesis Ascension</p>
+        <div class="prototype-end-actions">
+          <button id="openingReturn" class="mini-button" type="button">Revenir au Néant</button>
+          <button id="openingReset" class="mini-button" type="button">Recommencer</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
